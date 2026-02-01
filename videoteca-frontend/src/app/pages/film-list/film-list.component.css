@@ -1,0 +1,226 @@
+.title {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.controls {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr 0.7fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.control label {
+  display: block;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 6px;
+}
+
+.control.actions {
+  display: flex;
+  flex-direction: column;
+}
+
+/* -------- NUOVO: salvataggi multipli -------- */
+.controls.saves-controls {
+  margin-top: 12px;
+  grid-template-columns: 1.2fr auto 1.2fr auto auto auto;
+}
+
+.controls.saves-controls .control {
+  min-width: 0; /* evita overflow */
+}
+
+.controls.saves-controls select,
+.controls.saves-controls input {
+  width: 100%;
+}
+
+.table-wrap {
+  width: 100%;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.table thead th {
+  text-align: left;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 700;
+  padding: 0 10px;
+}
+
+.table tbody tr {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.table tbody td {
+  padding: 12px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.table tbody tr td:first-child {
+  border-left: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 14px 0 0 14px;
+}
+
+.table tbody tr td:last-child {
+  border-right: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 0 14px 14px 0;
+}
+
+.strong { font-weight: 800; }
+.muted { color: rgba(255, 255, 255, 0.70); }
+
+.actions-col {
+  white-space: nowrap;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.pill {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.pill.state[data-state="VISTO"] {
+  border-color: rgba(34, 197, 94, 0.35);
+  background: rgba(34, 197, 94, 0.10);
+}
+
+.pill.state[data-state="IN_VISIONE"] {
+  border-color: rgba(59, 130, 246, 0.35);
+  background: rgba(59, 130, 246, 0.10);
+}
+
+.pill.state[data-state="DA_VEDERE"] {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.10);
+}
+
+.rating {
+  display: inline-flex;
+  min-width: 26px;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.empty {
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: center;
+  padding: 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+}
+
+@media (max-width: 1100px) {
+  .controls.saves-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .actions-col {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------------------------
+   MODAL (CARICA SALVATAGGIO)
+   --------------------------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 9999;
+}
+
+.modal {
+  width: min(520px, 100%);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(20, 20, 30, 0.95);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  padding: 14px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-header h3 {
+  margin: 0;
+}
+
+.modal-body {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.modal-body label {
+  display: block;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.modal-body select {
+  width: 100%;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}

@@ -1,0 +1,36 @@
+<div class="form-card">
+  <div class="form-head">
+    <div>
+      <h3 class="form-title">{{ film ? 'Modifica film' : 'Aggiungi film' }}</h3>
+      <div class="form-subtitle">Compila i campi e salva</div>
+    </div>
+    <button class="ghost" type="button" (click)="cancel.emit()">Chiudi</button>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="grid">
+      <div class="field" *ngFor="let f of fields">
+        <label>{{ f.label }}</label>
+
+        <input *ngIf="f.type==='text'" type="text" [formControlName]="f.name" />
+        <input *ngIf="f.type==='number'" type="number" [formControlName]="f.name" />
+
+        <select *ngIf="f.type==='select'" [formControlName]="f.name">
+          <option value="">-- seleziona --</option>
+          <option *ngFor="let opt of f.options" [value]="opt.value">
+            {{ opt.label }}
+          </option>
+        </select>
+
+        <div class="error" *ngIf="form.get(f.name)?.touched && form.get(f.name)?.invalid">
+          Campo non valido
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="success" type="submit">{{ film ? 'Salva modifiche' : 'Salva film' }}</button>
+      <button class="ghost" type="button" (click)="cancel.emit()">Annulla</button>
+    </div>
+  </form>
+</div>

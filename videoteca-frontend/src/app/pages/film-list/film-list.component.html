@@ -1,0 +1,124 @@
+<div class="container">
+  <div class="card">
+    <div class="card-header">
+      <div class="topbar">
+        <div>
+          <h1 class="title">Videoteca</h1>
+          <div class="subtitle">Gestisci la tua collezione personale di film</div>
+        </div>
+        <div class="right">
+          <span class="badge">{{ films.length }} film</span>
+
+          <!-- : ingobla la logica dei salvataggi multipli -->
+          <button class="ghost" (click)="onLoad()">Carica</button>
+          <button class="ghost" (click)="onSave()">Salva</button>
+
+          <button class="primary" (click)="onNew()">+ Aggiungi film</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="control">
+          <label>Ricerca</label>
+          <input [(ngModel)]="q" placeholder="Titolo o regista..." (keyup.enter)="onSearch()" />
+        </div>
+
+        <div class="control">
+          <label>Ordina per</label>
+          <select [(ngModel)]="sort" (change)="load()">
+            <option value="titolo">Titolo</option>
+            <option value="anno">Anno</option>
+            <option value="valutazione">Valutazione</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label>Direzione</label>
+          <select [(ngModel)]="dir" (change)="load()">
+            <option value="asc">Asc</option>
+            <option value="desc">Desc</option>
+          </select>
+        </div>
+
+        <div class="control actions">
+          <label>&nbsp;</label>
+          <button class="ghost" (click)="onSearch()">Cerca</button>
+        </div>
+      </div>
+
+      <hr class="sep" />
+    </div>
+
+    <div class="card-body">
+      <div class="table-wrap" *ngIf="!showForm; else formBlock">
+        <table class="table">
+          <thead>
+          <tr>
+            <th>Titolo</th>
+            <th>Regista</th>
+            <th>Anno</th>
+            <th>Genere</th>
+            <th>Valut.</th>
+            <th>Stato</th>
+            <th class="actions-col">Azioni</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let f of films">
+            <td class="strong">{{ f.titolo }}</td>
+            <td class="muted">{{ f.regista }}</td>
+            <td>{{ f.annoUscita }}</td>
+            <td><span class="pill">{{ f.genere }}</span></td>
+            <td>
+              <span class="rating">{{ f.valutazione ?? '-' }}</span>
+            </td>
+            <td>
+              <span class="pill state" [attr.data-state]="f.statoVisione">{{ f.statoVisione }}</span>
+            </td>
+            <td class="actions-col">
+              <button class="ghost" (click)="onEdit(f)">Modifica</button>
+              <button class="danger" (click)="onDelete(f)">Elimina</button>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+
+        <div class="empty" *ngIf="films.length === 0">
+          Nessun film ancora. Premi <b>“Aggiungi”</b> per iniziare.
+        </div>
+      </div>
+
+      <ng-template #formBlock>
+        <app-film-form
+          [film]="editing"
+          (saved)="onSaved()"
+          (cancel)="onCancel()">
+        </app-film-form>
+      </ng-template>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CARICA (schermata di scelta file) -->
+<div class="modal-backdrop" *ngIf="showLoadDialog">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Carica salvataggio</h3>
+      <button class="ghost" (click)="closeLoadDialog()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <label>Seleziona un salvataggio</label>
+
+      <select [(ngModel)]="selectedSave">
+        <option value="">-- scegli salvataggio --</option>
+        <option *ngFor="let s of saves" [value]="s">{{ s }}</option>
+      </select>
+
+      <div class="modal-actions">
+        <button class="ghost" (click)="refreshSaves()">Aggiorna lista</button>
+        <button class="primary" (click)="loadSelectedSave()" [disabled]="!selectedSave">Carica</button>
+      </div>
+    </div>
+  </div>
+</div>
